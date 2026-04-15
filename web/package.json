@@ -1,0 +1,20 @@
+{
+  "name": "learn-deep-agents-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync-docs": "node ./scripts/sync-docs.mjs",
+    "dev": "npm run sync-docs && vite",
+    "build": "npm run sync-docs && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "dompurify": "^3.1.6",
+    "highlight.js": "^11.11.1",
+    "marked": "^14.1.2",
+    "marked-highlight": "^2.2.4"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Deep Agents official docs
+    url: https://docs.langchain.com/deepagents
+    about: Check official reference when reporting API behavior differences.

@@ -1,0 +1,359 @@
+[
+  {
+    "id": "s01",
+    "stage": "A",
+    "title": "什么是 Deep Agents",
+    "summary": "教程级建立 harness 心智模型，讲清与 LangChain/LangGraph 边界、适用场景与常见误区。",
+    "docPath": "docs/zh/s01-what-is-deep-agents.md",
+    "agentExample": null,
+    "dependsOn": [],
+    "officialLinks": [
+      {
+        "label": "Deep Agents overview",
+        "url": "https://docs.langchain.com/deepagents"
+      },
+      {
+        "label": "Product page",
+        "url": "https://www.langchain.com/deep-agents"
+      }
+    ],
+    "difficulty": 1,
+    "addsMechanism": [
+      "harness 概念",
+      "产品线边界"
+    ],
+    "commonConfusion": [
+      "把 Deep Agents 等同于整个 LangChain",
+      "把 harness 当成万能自动化平台，不做工具与权限设计"
+    ]
+  },
+  {
+    "id": "s02",
+    "stage": "A",
+    "title": "环境与安装",
+    "summary": "教程级完成 Deep Agents 环境搭建与排错顺序，确保 s03 可复现实验。",
+    "docPath": "docs/zh/s02-environment-and-install.md",
+    "agentExample": "agents/s02_env_check.py",
+    "dependsOn": [
+      "s01"
+    ],
+    "officialLinks": [
+      {
+        "label": "Quickstart",
+        "url": "https://docs.langchain.com/oss/python/deepagents/quickstart"
+      }
+    ],
+    "difficulty": 1,
+    "addsMechanism": [
+      "可复现运行环境",
+      "tool-calling 模型前提"
+    ],
+    "commonConfusion": [
+      "只安装 langchain 而未安装 deepagents",
+      "未区分模型 key 与 Tavily key 的用途"
+    ]
+  },
+  {
+    "id": "s03",
+    "stage": "A",
+    "title": "最小 Deep Agent",
+    "summary": "工程级跑通 create_deep_agent + invoke 最小链路，补齐执行闭环图、配置落点与回归基线。",
+    "docPath": "docs/zh/s03-create-deep-agent-minimal.md",
+    "agentExample": "agents/s03_minimal_agent.py",
+    "dependsOn": [
+      "s02"
+    ],
+    "officialLinks": [
+      {
+        "label": "Quickstart",
+        "url": "https://docs.langchain.com/oss/python/deepagents/quickstart"
+      },
+      {
+        "label": "Customization",
+        "url": "https://docs.langchain.com/oss/python/deepagents/customization"
+      }
+    ],
+    "difficulty": 2,
+    "addsMechanism": [
+      "最小工具循环",
+      "invoke 输入输出形状",
+      "执行闭环与回归基线"
+    ],
+    "commonConfusion": [
+      "把 invoke 入参写成旧版 agent 格式",
+      "误以为 create_deep_agent 与 create_agent 完全等价"
+    ]
+  },
+  {
+    "id": "s04",
+    "stage": "B",
+    "title": "内置工具与规划",
+    "summary": "教程级解释内置规划如何驱动多步执行，并给出离线/联网两种观察路径。",
+    "docPath": "docs/zh/s04-builtin-tools-and-planning.md",
+    "agentExample": "agents/s04_planning_tools.py",
+    "dependsOn": [
+      "s03"
+    ],
+    "officialLinks": [
+      {
+        "label": "Quickstart How it works",
+        "url": "https://docs.langchain.com/oss/python/deepagents/quickstart"
+      }
+    ],
+    "difficulty": 2,
+    "addsMechanism": [
+      "规划工具",
+      "可跟踪步骤"
+    ],
+    "commonConfusion": [
+      "把 todo 仅当展示而非执行控制面",
+      "把规划当万能能力，不提供可执行工具"
+    ]
+  },
+  {
+    "id": "s05",
+    "stage": "B",
+    "title": "文件系统与上下文",
+    "summary": "教程级讲清文件工具如何做上下文卸载，避免长任务信息拥塞。",
+    "docPath": "docs/zh/s05-filesystem-and-context.md",
+    "agentExample": "agents/s05_filesystem_offload.py",
+    "dependsOn": [
+      "s04"
+    ],
+    "officialLinks": [
+      {
+        "label": "Context management 博客",
+        "url": "https://blog.langchain.com/context-management-for-deepagents/"
+      },
+      {
+        "label": "Backends",
+        "url": "https://docs.langchain.com/oss/python/deepagents/backends"
+      }
+    ],
+    "difficulty": 2,
+    "addsMechanism": [
+      "文件类工具",
+      "上下文卸载"
+    ],
+    "commonConfusion": [
+      "把文件工具等同于自动持久化策略",
+      "把文件层当数据库而不保留摘要与路径"
+    ]
+  },
+  {
+    "id": "s06",
+    "stage": "B",
+    "title": "子代理",
+    "summary": "工程级讲清子代理上下文边界与委托链路，补充回传压缩、工具收敛和治理建议。",
+    "docPath": "docs/zh/s06-subagents.md",
+    "agentExample": "agents/s06_subagent_delegate.py",
+    "dependsOn": [
+      "s05"
+    ],
+    "officialLinks": [
+      {
+        "label": "Deep Agents overview",
+        "url": "https://docs.langchain.com/deepagents"
+      }
+    ],
+    "difficulty": 3,
+    "addsMechanism": [
+      "子代理调度",
+      "隔离上下文",
+      "委托链路与回传压缩"
+    ],
+    "commonConfusion": [
+      "把子代理当并行性能按钮而非上下文隔离机制",
+      "主代理和子代理不做工具面收敛"
+    ]
+  },
+  {
+    "id": "s07",
+    "stage": "B",
+    "title": "长期记忆",
+    "summary": "教程级建立长期记忆工程观：作用域、命名空间、跨线程验证与记忆治理。",
+    "docPath": "docs/zh/s07-long-term-memory.md",
+    "agentExample": "agents/s07_memory_session.py",
+    "dependsOn": [
+      "s06"
+    ],
+    "officialLinks": [
+      {
+        "label": "Deep Agents overview",
+        "url": "https://docs.langchain.com/deepagents"
+      }
+    ],
+    "difficulty": 3,
+    "addsMechanism": [
+      "跨会话持久化"
+    ],
+    "commonConfusion": [
+      "把会话历史与长期记忆混为一谈",
+      "未定义记忆作用域就直接持久化"
+    ]
+  },
+  {
+    "id": "s08",
+    "stage": "C",
+    "title": "自定义提示与工具",
+    "summary": "教程级讲清 system_prompt 与工具协同定制，并给出最小对照实验与排错要点。",
+    "docPath": "docs/zh/s08-customization-prompt-tools.md",
+    "agentExample": "agents/s08_custom_prompt_tools.py",
+    "dependsOn": [
+      "s03",
+      "s04",
+      "s05",
+      "s06",
+      "s07"
+    ],
+    "officialLinks": [
+      {
+        "label": "Customization",
+        "url": "https://docs.langchain.com/oss/python/deepagents/customization"
+      }
+    ],
+    "difficulty": 2,
+    "addsMechanism": [
+      "提示策略",
+      "工具设计"
+    ],
+    "commonConfusion": [
+      "只改提示词不改工具面，或只加工具不约束行为",
+      "一次性挂载过多工具导致调用混乱"
+    ]
+  },
+  {
+    "id": "s09",
+    "stage": "C",
+    "title": "Backends 与沙箱",
+    "summary": "工程级建立 backend/sandbox 决策流，覆盖风险分级、执行隔离与审计落点。",
+    "docPath": "docs/zh/s09-backends-and-sandbox.md",
+    "agentExample": "agents/s09_backend_local_only.py",
+    "dependsOn": [
+      "s08"
+    ],
+    "officialLinks": [
+      {
+        "label": "Backends",
+        "url": "https://docs.langchain.com/oss/python/deepagents/backends"
+      },
+      {
+        "label": "Sandboxes",
+        "url": "https://docs.langchain.com/oss/python/deepagents/sandboxes"
+      }
+    ],
+    "difficulty": 3,
+    "addsMechanism": [
+      "执行后端",
+      "沙箱隔离",
+      "风险分级与审计闭环"
+    ],
+    "commonConfusion": [
+      "把本地高权限 backend 当作生产默认",
+      "未收缩 root_dir 就让代理访问宿主文件系统"
+    ]
+  },
+  {
+    "id": "s10",
+    "stage": "C",
+    "title": "权限与人审",
+    "summary": "工程级讲清权限与 HITL 可执行策略，覆盖规则匹配、审批门控和可恢复中断。",
+    "docPath": "docs/zh/s10-permissions-and-hitl.md",
+    "agentExample": "agents/s10_hitl_stub.py",
+    "dependsOn": [
+      "s09"
+    ],
+    "officialLinks": [
+      {
+        "label": "Permissions",
+        "url": "https://docs.langchain.com/oss/python/deepagents/permissions"
+      },
+      {
+        "label": "Human-in-the-loop",
+        "url": "https://docs.langchain.com/oss/python/deepagents/human-in-the-loop"
+      }
+    ],
+    "difficulty": 3,
+    "addsMechanism": [
+      "权限规则",
+      "HITL 中断",
+      "审批门控与恢复链路"
+    ],
+    "commonConfusion": [
+      "只靠 prompt 约束危险操作而不配权限规则",
+      "启用 HITL 但未配置 checkpointer 导致无法恢复"
+    ]
+  },
+  {
+    "id": "s11",
+    "stage": "C",
+    "title": "LangSmith 可观测",
+    "summary": "工程级建立 tracing 调试闭环，强调单变量修复、重跑对比与故障节点定位。",
+    "docPath": "docs/zh/s11-observability-langsmith.md",
+    "agentExample": "agents/s11_trace_invoke.py",
+    "dependsOn": [
+      "s03"
+    ],
+    "officialLinks": [
+      {
+        "label": "LangSmith 平台",
+        "url": "https://www.langchain.com/langsmith-platform"
+      },
+      {
+        "label": "Deep Agents overview",
+        "url": "https://docs.langchain.com/deepagents"
+      }
+    ],
+    "difficulty": 2,
+    "addsMechanism": [
+      "分布式追踪",
+      "调试习惯",
+      "单变量修复闭环"
+    ],
+    "commonConfusion": [
+      "只看最终回答，不看工具与中间轨迹",
+      "开启追踪但没有单变量对照排错习惯"
+    ]
+  },
+  {
+    "id": "s12",
+    "stage": "D",
+    "title": "CLI 与选型对比",
+    "summary": "工程级收束 CLI/SDK 落地与选型决策流，把能力、治理与运维成本统一评估。",
+    "docPath": "docs/zh/s12-cli-and-comparison.md",
+    "agentExample": null,
+    "dependsOn": [
+      "s01",
+      "s02",
+      "s03",
+      "s04",
+      "s05",
+      "s06",
+      "s07",
+      "s08",
+      "s09",
+      "s10",
+      "s11"
+    ],
+    "officialLinks": [
+      {
+        "label": "Deep Agents CLI",
+        "url": "https://docs.langchain.com/oss/python/deepagents/cli"
+      },
+      {
+        "label": "Comparison",
+        "url": "https://docs.langchain.com/oss/python/deepagents/comparison"
+      }
+    ],
+    "difficulty": 2,
+    "addsMechanism": [
+      "CLI 入口",
+      "产品对比矩阵",
+      "落地决策流"
+    ],
+    "commonConfusion": [
+      "CLI 跑通一次就认为可直接生产",
+      "选型只看功能对比而忽略团队维护能力"
+    ]
+  }
+]

@@ -1,0 +1,48 @@
+name: Feature request
+description: Suggest improvements to learning content, examples, web UX, or tooling
+title: "[Feature] "
+labels:
+  - enhancement
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - docs/zh chapters
+        - agents examples
+        - web app
+        - CI/tooling
+        - release/docs process
+        - other
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem statement
+      description: What problem are you trying to solve?
+      placeholder: Learners get stuck between s05 and s06 because...
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe your preferred solution.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Any alternatives or trade-offs?
+
+  - type: textarea
+    id: success
+    attributes:
+      label: Success criteria
+      description: How do we know this request is complete?

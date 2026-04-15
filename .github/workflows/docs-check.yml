@@ -1,0 +1,38 @@
+name: Docs And Web Check
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  docs-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run docs checks
+        run: python scripts/docs_check.py
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Build web app (Vite)
+        working-directory: web
+        run: |
+          npm ci
+          npm run build
+
+      - name: Build web-next (Next)
+        working-directory: web-next
+        run: |
+          npm ci
+          npm run build

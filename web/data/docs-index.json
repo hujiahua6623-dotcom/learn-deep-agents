@@ -1,0 +1,40 @@
+{
+  "bridges": [
+    {
+      "id": "s00",
+      "title": "架构总览",
+      "docPath": "docs/zh/s00-architecture-overview.md",
+      "group": "桥接文档"
+    },
+    {
+      "id": "s00d",
+      "title": "章节顺序理由",
+      "docPath": "docs/zh/s00d-chapter-order-rationale.md",
+      "group": "桥接文档"
+    },
+    {
+      "id": "s00f",
+      "title": "代码阅读顺序",
+      "docPath": "docs/zh/s00f-code-reading-order.md",
+      "group": "桥接文档"
+    },
+    {
+      "id": "glossary",
+      "title": "术语表",
+      "docPath": "docs/zh/glossary.md",
+      "group": "辅助文档"
+    },
+    {
+      "id": "entity-map",
+      "title": "概念与实体映射",
+      "docPath": "docs/zh/entity-map.md",
+      "group": "辅助文档"
+    },
+    {
+      "id": "teaching-scope",
+      "title": "教学范围",
+      "docPath": "docs/zh/teaching-scope.md",
+      "group": "辅助文档"
+    }
+  ]
+}
